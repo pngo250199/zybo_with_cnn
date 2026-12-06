@@ -152,7 +152,13 @@ include_folder: include
 lib_folder: lib
 libsrc_folder: libsrc
 drv_info:
-  customIP_0: None
+  AXI_GammaCorrection_1: None
+  MIPI_CSI_2_RX_0: None
+  MIPI_D_PHY_RX_0: None
+  axi_vdma_0:
+    driver: axivdma
+    ip_name: axi_vdma
+    path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/axivdma_v6_17
   ps7_afi_0: None
   ps7_afi_1: None
   ps7_afi_2: None
@@ -181,6 +187,10 @@ drv_info:
     ip_name: ps7_gpio
     path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/gpiops_v3_15
   ps7_gpv_0: None
+  ps7_i2c_0:
+    driver: iicps
+    ip_name: ps7_i2c
+    path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/iicps_v3_23
   ps7_intc_dist_0:
     driver: scugic
     ip_name: ps7_intc_dist
@@ -219,6 +229,14 @@ drv_info:
     driver: xadcps
     ip_name: ps7_xadc
     path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/xadcps_v2_8
+  video_dynclk:
+    driver: clk_wiz
+    ip_name: clk_wiz
+    path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/clk_wiz_v1_11
+  vtg:
+    driver: vtc
+    ip_name: v_tc
+    path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/vtc_v8_8
 lib_info:
   xiltimer:
     path: /home/henry/xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xiltimer_v2_4

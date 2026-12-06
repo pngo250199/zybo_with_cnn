@@ -348,6 +348,15 @@ XILTIMER_tick_timer:STRING=None
 YOCTO:BOOL=OFF
 
 //Value Computed by CMake
+axivdma_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src
+
+//Value Computed by CMake
+axivdma_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+axivdma_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/axivdma/src
+
+//Value Computed by CMake
 bsp_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp
 
 //Value Computed by CMake
@@ -355,6 +364,15 @@ bsp_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
 bsp_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp
+
+//Value Computed by CMake
+clk_wiz_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src
+
+//Value Computed by CMake
+clk_wiz_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+clk_wiz_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/clk_wiz/src
 
 //Value Computed by CMake
 common_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/common/src
@@ -409,6 +427,15 @@ gpiops_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
 gpiops_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/gpiops/src
+
+//Value Computed by CMake
+iicps_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src
+
+//Value Computed by CMake
+iicps_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+iicps_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/iicps/src
 
 //Value Computed by CMake
 libxil_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc
@@ -530,6 +557,24 @@ usbps_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
 usbps_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/usbps/src
+
+//Value Computed by CMake
+video_common_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src
+
+//Value Computed by CMake
+video_common_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+video_common_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/video_common/src
+
+//Value Computed by CMake
+vtc_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src
+
+//Value Computed by CMake
+vtc_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+vtc_SOURCE_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/vtc/src
 
 //Value Computed by CMake
 xadcps_BINARY_DIR:STATIC=/home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src
@@ -692,7 +737,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=30
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=35
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

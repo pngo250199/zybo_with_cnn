@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "hasAbsoluteProjectPath": true,
+      "extraPathToUnzip": [],
+      "prevProjectPath": "E:\\VivadoMigrations2025.1\\ZyboZ7-Pcam-10\\Zybo-Z7\\sw\\ws\\hw_pcam",
+      "name": "hw_pcam",
+      "type": "PLATFORM",
+      "embeddedPlatform": ""
+    },
+    {
+      "hasAbsoluteProjectPath": true,
+      "extraPathToUnzip": [],
+      "prevProjectPath": "E:\\VivadoMigrations2025.1\\ZyboZ7-Pcam-10\\Zybo-Z7\\sw\\ws\\pcam_hdmi",
+      "name": "pcam_hdmi",
+      "type": "HOST",
+      "embeddedPlatform": "hw_pcam"
+    }
+  ],
+  "system-project": [],
+  "com.ide.version": "2025.1"
+}

@@ -7,7 +7,7 @@
    "Color Coded_TopLeft":"-149,-26",
    "Default View_Layers":"/axi_gpio_video_ip2intc_irpt:true|",
    "Default View_ScaleFactor":"0.635461",
-   "Default View_TopLeft":"104,500",
+   "Default View_TopLeft":"104,935",
    "Display-IntfAXI3":"true",
    "Display-IntfAXI4Lite":"true",
    "Display-IntfOthers":"true",
@@ -33,45 +33,45 @@ preplace portBus gpio_output -pg 1 -lvl 6 -x 1930 -y 1380 -defaultsOSRD
 preplace portBus gpio_input -pg 1 -lvl 0 -x 0 -y 1340 -defaultsOSRD
 preplace inst processing_system7_0 -pg 1 -lvl 5 -x 1670 -y 560 -defaultsOSRD
 preplace inst customIP_0 -pg 1 -lvl 5 -x 1670 -y 1380 -defaultsOSRD
-preplace inst axi_smc -pg 1 -lvl 2 -x 540 -y 1050 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 2 -x 550 -y 1050 -defaultsOSRD
 preplace inst rst_ps7_0_50M -pg 1 -lvl 1 -x 200 -y 830 -defaultsOSRD
 preplace inst axi_gpio_video -pg 1 -lvl 5 -x 1670 -y 1050 -defaultsOSRD
 preplace inst axi_interconnect_hp0 -pg 1 -lvl 4 -x 1280 -y 540 -defaultsOSRD
-preplace inst axi_vdma_0 -pg 1 -lvl 3 -x 910 -y 510 -defaultsOSRD
+preplace inst axi_vdma_0 -pg 1 -lvl 3 -x 920 -y 510 -defaultsOSRD
 preplace inst axis_subset_converter_in -pg 1 -lvl 1 -x 200 -y 1010 -defaultsOSRD
-preplace inst axis_subset_converter_out -pg 1 -lvl 2 -x 540 -y 1210 -defaultsOSRD
-preplace inst proc_sys_reset_0 -pg 1 -lvl 3 -x 910 -y 100 -defaultsOSRD
-preplace inst proc_sys_reset_fclk1 -pg 1 -lvl 3 -x 910 -y 280 -defaultsOSRD
+preplace inst axis_subset_converter_out -pg 1 -lvl 2 -x 550 -y 1210 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 3 -x 920 -y 100 -defaultsOSRD
+preplace inst proc_sys_reset_fclk1 -pg 1 -lvl 3 -x 920 -y 280 -defaultsOSRD
 preplace inst subset_converter_reset -pg 1 -lvl 4 -x 1280 -y 1090 -defaultsOSRD
-preplace inst v_axi4s_vid_out_0 -pg 1 -lvl 2 -x 540 -y 1480 -defaultsOSRD
-preplace inst v_tc_in -pg 1 -lvl 3 -x 910 -y 800 -defaultsOSRD
-preplace inst v_tc_out -pg 1 -lvl 3 -x 910 -y 1180 -defaultsOSRD
+preplace inst v_axi4s_vid_out_0 -pg 1 -lvl 2 -x 550 -y 1480 -defaultsOSRD
+preplace inst v_tc_in -pg 1 -lvl 3 -x 920 -y 800 -defaultsOSRD
+preplace inst v_tc_out -pg 1 -lvl 3 -x 920 -y 1180 -defaultsOSRD
 preplace inst v_vid_in_axi4s_0 -pg 1 -lvl 1 -x 200 -y 1470 -defaultsOSRD
 preplace inst xlconcat_0 -pg 1 -lvl 4 -x 1280 -y 1450 -defaultsOSRD
+preplace netloc axi_gpio_video_ip2intc_irpt 1 4 2 1470 960 1880
 preplace netloc customIP_0_gpio_ 1 5 1 NJ 1380
-preplace netloc gpio_input_1 1 0 5 NJ 1340 NJ 1340 NJ 1340 NJ 1340 1430J
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 30 930 380 930 710 650 1110 710 1450 700 1880
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 20 730 NJ 730 690 640 1090J 700 1430J 410 1900
-preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 1 4 370 940 730 1330 NJ 1330 1460
-preplace netloc proc_sys_reset_0_peripheral_aresetn 1 3 1 1130 140n
-preplace netloc processing_system7_0_FCLK_CLK1 1 2 4 730 380 1100 690 1440 420 1890
-preplace netloc axi_gpio_video_ip2intc_irpt 1 4 2 1460 960 1890
-preplace netloc proc_sys_reset_fclk1_peripheral_aresetn 1 3 1 1120 320n
-preplace netloc axi_smc_M00_AXI 1 2 3 690 1350 NJ 1350 NJ
-preplace netloc processing_system7_0_DDR 1 5 1 1910J 470n
-preplace netloc processing_system7_0_FIXED_IO 1 5 1 NJ 500
-preplace netloc processing_system7_0_M_AXI_GP0 1 1 5 390 950 NJ 950 NJ 950 NJ 950 1910
+preplace netloc gpio_input_1 1 0 5 NJ 1340 NJ 1340 NJ 1340 NJ 1340 1420J
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 3 1 1140 140n
+preplace netloc proc_sys_reset_fclk1_peripheral_aresetn 1 3 1 1130 320n
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 30 930 380 930 730 650 1120 710 1460 700 1870
+preplace netloc processing_system7_0_FCLK_CLK1 1 2 4 750 380 1110 690 1450 420 1880
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 20 730 NJ 730 710 640 1090J 700 1420J 410 1890
+preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 1 4 370 940 750 1330 NJ 1330 1470
 preplace netloc axi_gpio_video_GPIO 1 5 1 NJ 1030
-preplace netloc axi_gpio_video_GPIO2 1 5 1 1910J 1050n
+preplace netloc axi_gpio_video_GPIO2 1 5 1 1900J 1050n
+preplace netloc axi_interconnect_hp0_M00_AXI 1 4 1 N 540
+preplace netloc axi_smc_M00_AXI 1 2 3 710 1350 NJ 1350 NJ
 preplace netloc axi_smc_M01_AXI 1 2 3 NJ 1030 NJ 1030 N
-preplace netloc axi_smc_M02_AXI 1 2 1 700 440n
-preplace netloc axi_smc_M03_AXI 1 2 1 720 710n
+preplace netloc axi_smc_M02_AXI 1 2 1 720 440n
+preplace netloc axi_smc_M03_AXI 1 2 1 740 710n
 preplace netloc axi_smc_M04_AXI 1 2 1 N 1090
 preplace netloc axi_vdma_0_M_AXI_MM2S 1 3 1 N 450
-preplace netloc axi_interconnect_hp0_M00_AXI 1 4 1 N 540
 preplace netloc axi_vdma_0_M_AXI_S2MM 1 3 1 N 470
-levelinfo -pg 1 0 200 540 910 1280 1670 1930
-pagesize -pg 1 -db -bbox -sgen -150 0 2090 1620
+preplace netloc processing_system7_0_DDR 1 5 1 1900J 470n
+preplace netloc processing_system7_0_FIXED_IO 1 5 1 NJ 500
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 5 390 950 NJ 950 NJ 950 NJ 950 1900
+levelinfo -pg 1 0 200 550 920 1280 1670 1930
+pagesize -pg 1 -db -bbox -sgen -160 0 2100 1620
 "
 }
 0

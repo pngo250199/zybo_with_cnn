@@ -1,5 +1,7 @@
 create libxil.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src/libxadcps.a
+addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src/libvtc.a
+addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/libvideo_common.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/usbps/src/libusbps.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/libuartps.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sdps/src/libsdps.a
@@ -7,10 +9,13 @@ addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scutimer/src/libscutimer.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/libscugic.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/qspips/src/libqspips.a
+addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src/libiicps.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/libgpiops.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/libemacps.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/dmaps/src/libdmaps.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/devcfg/src/libdevcfg.a
 addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/libcoresightps_dcc.a
+addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src/libclk_wiz.a
+addlib /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src/libaxivdma.a
 save
 end

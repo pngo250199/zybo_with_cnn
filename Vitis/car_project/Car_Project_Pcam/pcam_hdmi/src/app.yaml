@@ -1,0 +1,3 @@
+domain_path: /home/henry/Embedded/Vitis/car_project/Car_Project_Pcam/pcam/export/pcam/sw/standalone_ps7_cortexa9_0
+template: empty_application
+lang: c

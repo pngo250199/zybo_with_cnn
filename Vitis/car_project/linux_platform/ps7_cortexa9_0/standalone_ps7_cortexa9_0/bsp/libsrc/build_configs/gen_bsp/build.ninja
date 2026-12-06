@@ -1067,7 +1067,7 @@ build libsrc/standalone/src/arm/cortexa9/gcc/install/strip: phony libsrc/standal
 #############################################
 # Utility command for combined
 
-build libsrc/combined: phony libsrc/CMakeFiles/combined libsrc/coresightps_dcc/src/libcoresightps_dcc.a libsrc/devcfg/src/libdevcfg.a libsrc/dmaps/src/libdmaps.a libsrc/emacps/src/libemacps.a libsrc/gpiops/src/libgpiops.a libsrc/qspips/src/libqspips.a libsrc/scugic/src/libscugic.a libsrc/scutimer/src/libscutimer.a libsrc/scuwdt/src/libscuwdt.a libsrc/sdps/src/libsdps.a libsrc/uartps/src/libuartps.a libsrc/usbps/src/libusbps.a libsrc/xadcps/src/libxadcps.a
+build libsrc/combined: phony libsrc/CMakeFiles/combined libsrc/axivdma/src/libaxivdma.a libsrc/clk_wiz/src/libclk_wiz.a libsrc/coresightps_dcc/src/libcoresightps_dcc.a libsrc/devcfg/src/libdevcfg.a libsrc/dmaps/src/libdmaps.a libsrc/emacps/src/libemacps.a libsrc/gpiops/src/libgpiops.a libsrc/iicps/src/libiicps.a libsrc/qspips/src/libqspips.a libsrc/scugic/src/libscugic.a libsrc/scutimer/src/libscutimer.a libsrc/scuwdt/src/libscuwdt.a libsrc/sdps/src/libsdps.a libsrc/uartps/src/libuartps.a libsrc/usbps/src/libusbps.a libsrc/video_common/src/libvideo_common.a libsrc/vtc/src/libvtc.a libsrc/xadcps/src/libxadcps.a
 
 
 #############################################
@@ -1139,9 +1139,271 @@ build libsrc/install/strip: phony libsrc/CMakeFiles/install/strip.util
 #############################################
 # Custom command for libsrc/CMakeFiles/combined
 
-build libsrc/CMakeFiles/combined | ${cmake_ninja_workdir}libsrc/CMakeFiles/combined: CUSTOM_COMMAND libsrc/coresightps_dcc/src/libcoresightps_dcc.a libsrc/devcfg/src/libdevcfg.a libsrc/dmaps/src/libdmaps.a libsrc/emacps/src/libemacps.a libsrc/gpiops/src/libgpiops.a libsrc/qspips/src/libqspips.a libsrc/scugic/src/libscugic.a libsrc/scutimer/src/libscutimer.a libsrc/scuwdt/src/libscuwdt.a libsrc/sdps/src/libsdps.a libsrc/uartps/src/libuartps.a libsrc/usbps/src/libusbps.a libsrc/xadcps/src/libxadcps.a || libsrc/coresightps_dcc/src/libcoresightps_dcc.a libsrc/devcfg/src/libdevcfg.a libsrc/dmaps/src/libdmaps.a libsrc/emacps/src/libemacps.a libsrc/gpiops/src/libgpiops.a libsrc/qspips/src/libqspips.a libsrc/scugic/src/libscugic.a libsrc/scutimer/src/libscutimer.a libsrc/scuwdt/src/libscuwdt.a libsrc/sdps/src/libsdps.a libsrc/uartps/src/libuartps.a libsrc/usbps/src/libusbps.a libsrc/xadcps/src/libxadcps.a
+build libsrc/CMakeFiles/combined | ${cmake_ninja_workdir}libsrc/CMakeFiles/combined: CUSTOM_COMMAND libsrc/axivdma/src/libaxivdma.a libsrc/clk_wiz/src/libclk_wiz.a libsrc/coresightps_dcc/src/libcoresightps_dcc.a libsrc/devcfg/src/libdevcfg.a libsrc/dmaps/src/libdmaps.a libsrc/emacps/src/libemacps.a libsrc/gpiops/src/libgpiops.a libsrc/iicps/src/libiicps.a libsrc/qspips/src/libqspips.a libsrc/scugic/src/libscugic.a libsrc/scutimer/src/libscutimer.a libsrc/scuwdt/src/libscuwdt.a libsrc/sdps/src/libsdps.a libsrc/uartps/src/libuartps.a libsrc/usbps/src/libusbps.a libsrc/video_common/src/libvideo_common.a libsrc/vtc/src/libvtc.a libsrc/xadcps/src/libxadcps.a || libsrc/axivdma/src/libaxivdma.a libsrc/clk_wiz/src/libclk_wiz.a libsrc/coresightps_dcc/src/libcoresightps_dcc.a libsrc/devcfg/src/libdevcfg.a libsrc/dmaps/src/libdmaps.a libsrc/emacps/src/libemacps.a libsrc/gpiops/src/libgpiops.a libsrc/iicps/src/libiicps.a libsrc/qspips/src/libqspips.a libsrc/scugic/src/libscugic.a libsrc/scutimer/src/libscutimer.a libsrc/scuwdt/src/libscuwdt.a libsrc/sdps/src/libsdps.a libsrc/uartps/src/libuartps.a libsrc/usbps/src/libusbps.a libsrc/video_common/src/libvideo_common.a libsrc/vtc/src/libvtc.a libsrc/xadcps/src/libxadcps.a
   COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp && arm-none-eabi-ar -M</home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libxil.mri && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E copy /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libxil.a /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/lib
   DESC = Archiving C static library libsrc/build_configs/gen_bsp/libxil.a
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target axivdma
+
+
+#############################################
+# Order-only phony target for axivdma
+
+build cmake_object_order_depends_target_axivdma: phony || .
+
+build libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma.c.obj: C_COMPILER__axivdma_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/xaxivdma.c || cmake_object_order_depends_target_axivdma
+  DEP_FILE = libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  OBJECT_FILE_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+
+build libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_channel.c.obj: C_COMPILER__axivdma_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/xaxivdma_channel.c || cmake_object_order_depends_target_axivdma
+  DEP_FILE = libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_channel.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  OBJECT_FILE_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+
+build libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_g.c.obj: C_COMPILER__axivdma_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/xaxivdma_g.c || cmake_object_order_depends_target_axivdma
+  DEP_FILE = libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_g.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  OBJECT_FILE_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+
+build libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_intr.c.obj: C_COMPILER__axivdma_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/xaxivdma_intr.c || cmake_object_order_depends_target_axivdma
+  DEP_FILE = libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_intr.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  OBJECT_FILE_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+
+build libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_selftest.c.obj: C_COMPILER__axivdma_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/xaxivdma_selftest.c || cmake_object_order_depends_target_axivdma
+  DEP_FILE = libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_selftest.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  OBJECT_FILE_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+
+build libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_sinit.c.obj: C_COMPILER__axivdma_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/xaxivdma_sinit.c || cmake_object_order_depends_target_axivdma
+  DEP_FILE = libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_sinit.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  OBJECT_FILE_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target axivdma
+
+
+#############################################
+# Link the static library libsrc/axivdma/src/libaxivdma.a
+
+build libsrc/axivdma/src/libaxivdma.a: C_STATIC_LIBRARY_LINKER__axivdma_ libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma.c.obj libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_channel.c.obj libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_g.c.obj libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_intr.c.obj libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_selftest.c.obj libsrc/axivdma/src/CMakeFiles/axivdma.dir/xaxivdma_sinit.c.obj
+  LANGUAGE_COMPILE_FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include
+  OBJECT_DIR = libsrc/axivdma/src/CMakeFiles/axivdma.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = libsrc/axivdma/src/libaxivdma.a
+  TARGET_PDB = axivdma.a.dbg
+
+
+#############################################
+# Utility command for edit_cache
+
+build libsrc/axivdma/src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/ccmake -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build libsrc/axivdma/src/edit_cache: phony libsrc/axivdma/src/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build libsrc/axivdma/src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake --regenerate-during-build -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build libsrc/axivdma/src/rebuild_cache: phony libsrc/axivdma/src/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build libsrc/axivdma/src/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build libsrc/axivdma/src/CMakeFiles/install.util: CUSTOM_COMMAND libsrc/axivdma/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build libsrc/axivdma/src/install: phony libsrc/axivdma/src/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build libsrc/axivdma/src/CMakeFiles/install/local.util: CUSTOM_COMMAND libsrc/axivdma/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build libsrc/axivdma/src/install/local: phony libsrc/axivdma/src/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build libsrc/axivdma/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND libsrc/axivdma/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build libsrc/axivdma/src/install/strip: phony libsrc/axivdma/src/CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target clk_wiz
+
+
+#############################################
+# Order-only phony target for clk_wiz
+
+build cmake_object_order_depends_target_clk_wiz: phony || .
+
+build libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz.c.obj: C_COMPILER__clk_wiz_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/clk_wiz/src/xclk_wiz.c || cmake_object_order_depends_target_clk_wiz
+  DEP_FILE = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+  OBJECT_FILE_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+
+build libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_g.c.obj: C_COMPILER__clk_wiz_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/clk_wiz/src/xclk_wiz_g.c || cmake_object_order_depends_target_clk_wiz
+  DEP_FILE = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_g.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+  OBJECT_FILE_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+
+build libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_intr.c.obj: C_COMPILER__clk_wiz_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/clk_wiz/src/xclk_wiz_intr.c || cmake_object_order_depends_target_clk_wiz
+  DEP_FILE = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_intr.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+  OBJECT_FILE_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+
+build libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_sinit.c.obj: C_COMPILER__clk_wiz_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/clk_wiz/src/xclk_wiz_sinit.c || cmake_object_order_depends_target_clk_wiz
+  DEP_FILE = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_sinit.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+  OBJECT_FILE_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target clk_wiz
+
+
+#############################################
+# Link the static library libsrc/clk_wiz/src/libclk_wiz.a
+
+build libsrc/clk_wiz/src/libclk_wiz.a: C_STATIC_LIBRARY_LINKER__clk_wiz_ libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz.c.obj libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_g.c.obj libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_intr.c.obj libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir/xclk_wiz_sinit.c.obj
+  LANGUAGE_COMPILE_FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include
+  OBJECT_DIR = libsrc/clk_wiz/src/CMakeFiles/clk_wiz.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = libsrc/clk_wiz/src/libclk_wiz.a
+  TARGET_PDB = clk_wiz.a.dbg
+
+
+#############################################
+# Utility command for edit_cache
+
+build libsrc/clk_wiz/src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/ccmake -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build libsrc/clk_wiz/src/edit_cache: phony libsrc/clk_wiz/src/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build libsrc/clk_wiz/src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake --regenerate-during-build -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build libsrc/clk_wiz/src/rebuild_cache: phony libsrc/clk_wiz/src/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build libsrc/clk_wiz/src/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build libsrc/clk_wiz/src/CMakeFiles/install.util: CUSTOM_COMMAND libsrc/clk_wiz/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build libsrc/clk_wiz/src/install: phony libsrc/clk_wiz/src/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build libsrc/clk_wiz/src/CMakeFiles/install/local.util: CUSTOM_COMMAND libsrc/clk_wiz/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build libsrc/clk_wiz/src/install/local: phony libsrc/clk_wiz/src/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build libsrc/clk_wiz/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND libsrc/clk_wiz/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build libsrc/clk_wiz/src/install/strip: phony libsrc/clk_wiz/src/CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
@@ -1875,6 +2137,172 @@ build libsrc/gpiops/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND libsrc/gpi
   restat = 1
 
 build libsrc/gpiops/src/install/strip: phony libsrc/gpiops/src/CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target iicps
+
+
+#############################################
+# Order-only phony target for iicps
+
+build cmake_object_order_depends_target_iicps: phony || .
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_g.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_g.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_g.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_selftest.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_selftest.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_selftest.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_slave.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_slave.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_slave.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_hw.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_hw.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_hw.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_intr.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_intr.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_intr.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_master.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_master.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_master.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_options.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_options.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_options.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_xfer.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_xfer.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_xfer.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+build libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_sinit.c.obj: C_COMPILER__iicps_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/xiicps_sinit.c || cmake_object_order_depends_target_iicps
+  DEP_FILE = libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_sinit.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  OBJECT_FILE_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target iicps
+
+
+#############################################
+# Link the static library libsrc/iicps/src/libiicps.a
+
+build libsrc/iicps/src/libiicps.a: C_STATIC_LIBRARY_LINKER__iicps_ libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_g.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_selftest.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_slave.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_hw.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_intr.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_master.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_options.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_xfer.c.obj libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_sinit.c.obj
+  LANGUAGE_COMPILE_FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include
+  OBJECT_DIR = libsrc/iicps/src/CMakeFiles/iicps.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = libsrc/iicps/src/libiicps.a
+  TARGET_PDB = iicps.a.dbg
+
+
+#############################################
+# Utility command for edit_cache
+
+build libsrc/iicps/src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/ccmake -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build libsrc/iicps/src/edit_cache: phony libsrc/iicps/src/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build libsrc/iicps/src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake --regenerate-during-build -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build libsrc/iicps/src/rebuild_cache: phony libsrc/iicps/src/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build libsrc/iicps/src/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build libsrc/iicps/src/CMakeFiles/install.util: CUSTOM_COMMAND libsrc/iicps/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build libsrc/iicps/src/install: phony libsrc/iicps/src/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build libsrc/iicps/src/CMakeFiles/install/local.util: CUSTOM_COMMAND libsrc/iicps/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build libsrc/iicps/src/install/local: phony libsrc/iicps/src/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build libsrc/iicps/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND libsrc/iicps/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build libsrc/iicps/src/install/strip: phony libsrc/iicps/src/CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
@@ -2827,6 +3255,268 @@ build libsrc/usbps/src/install/strip: phony libsrc/usbps/src/CMakeFiles/install/
 # =============================================================================
 
 # =============================================================================
+# Object build statements for STATIC_LIBRARY target video_common
+
+
+#############################################
+# Order-only phony target for video_common
+
+build cmake_object_order_depends_target_video_common: phony || .
+
+build libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc.c.obj: C_COMPILER__video_common_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/xvidc.c || cmake_object_order_depends_target_video_common
+  DEP_FILE = libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+  OBJECT_FILE_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+
+build libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_edid.c.obj: C_COMPILER__video_common_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/xvidc_edid.c || cmake_object_order_depends_target_video_common
+  DEP_FILE = libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_edid.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+  OBJECT_FILE_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+
+build libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_edid_ext.c.obj: C_COMPILER__video_common_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/xvidc_edid_ext.c || cmake_object_order_depends_target_video_common
+  DEP_FILE = libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_edid_ext.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+  OBJECT_FILE_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+
+build libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_parse_edid.c.obj: C_COMPILER__video_common_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/xvidc_parse_edid.c || cmake_object_order_depends_target_video_common
+  DEP_FILE = libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_parse_edid.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+  OBJECT_FILE_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+
+build libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_timings_table.c.obj: C_COMPILER__video_common_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/xvidc_timings_table.c || cmake_object_order_depends_target_video_common
+  DEP_FILE = libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_timings_table.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+  OBJECT_FILE_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target video_common
+
+
+#############################################
+# Link the static library libsrc/video_common/src/libvideo_common.a
+
+build libsrc/video_common/src/libvideo_common.a: C_STATIC_LIBRARY_LINKER__video_common_ libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc.c.obj libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_edid.c.obj libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_edid_ext.c.obj libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_parse_edid.c.obj libsrc/video_common/src/CMakeFiles/video_common.dir/xvidc_timings_table.c.obj
+  LANGUAGE_COMPILE_FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include
+  OBJECT_DIR = libsrc/video_common/src/CMakeFiles/video_common.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = libsrc/video_common/src/libvideo_common.a
+  TARGET_PDB = video_common.a.dbg
+
+
+#############################################
+# Utility command for edit_cache
+
+build libsrc/video_common/src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/ccmake -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build libsrc/video_common/src/edit_cache: phony libsrc/video_common/src/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build libsrc/video_common/src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake --regenerate-during-build -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build libsrc/video_common/src/rebuild_cache: phony libsrc/video_common/src/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build libsrc/video_common/src/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build libsrc/video_common/src/CMakeFiles/install.util: CUSTOM_COMMAND libsrc/video_common/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build libsrc/video_common/src/install: phony libsrc/video_common/src/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build libsrc/video_common/src/CMakeFiles/install/local.util: CUSTOM_COMMAND libsrc/video_common/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build libsrc/video_common/src/install/local: phony libsrc/video_common/src/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build libsrc/video_common/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND libsrc/video_common/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build libsrc/video_common/src/install/strip: phony libsrc/video_common/src/CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target vtc
+
+
+#############################################
+# Order-only phony target for vtc
+
+build cmake_object_order_depends_target_vtc: phony || .
+
+build libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc.c.obj: C_COMPILER__vtc_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/xvtc.c || cmake_object_order_depends_target_vtc
+  DEP_FILE = libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+  OBJECT_FILE_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+
+build libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_g.c.obj: C_COMPILER__vtc_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/xvtc_g.c || cmake_object_order_depends_target_vtc
+  DEP_FILE = libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_g.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+  OBJECT_FILE_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+
+build libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_intr.c.obj: C_COMPILER__vtc_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/xvtc_intr.c || cmake_object_order_depends_target_vtc
+  DEP_FILE = libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_intr.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+  OBJECT_FILE_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+
+build libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_selftest.c.obj: C_COMPILER__vtc_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/xvtc_selftest.c || cmake_object_order_depends_target_vtc
+  DEP_FILE = libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_selftest.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+  OBJECT_FILE_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+
+build libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_sinit.c.obj: C_COMPILER__vtc_unscanned_ /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/xvtc_sinit.c || cmake_object_order_depends_target_vtc
+  DEP_FILE = libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_sinit.c.obj.d
+  FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include   -c  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns
+  INCLUDES = -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/include -isystem /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/henry/xilinx/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include
+  OBJECT_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+  OBJECT_FILE_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target vtc
+
+
+#############################################
+# Link the static library libsrc/vtc/src/libvtc.a
+
+build libsrc/vtc/src/libvtc.a: C_STATIC_LIBRARY_LINKER__vtc_ libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc.c.obj libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_g.c.obj libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_intr.c.obj libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_selftest.c.obj libsrc/vtc/src/CMakeFiles/vtc.dir/xvtc_sinit.c.obj
+  LANGUAGE_COMPILE_FLAGS = -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec -I/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/include
+  OBJECT_DIR = libsrc/vtc/src/CMakeFiles/vtc.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = libsrc/vtc/src/libvtc.a
+  TARGET_PDB = vtc.a.dbg
+
+
+#############################################
+# Utility command for edit_cache
+
+build libsrc/vtc/src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/ccmake -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build libsrc/vtc/src/edit_cache: phony libsrc/vtc/src/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build libsrc/vtc/src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake --regenerate-during-build -S/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp -B/home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build libsrc/vtc/src/rebuild_cache: phony libsrc/vtc/src/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build libsrc/vtc/src/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build libsrc/vtc/src/CMakeFiles/install.util: CUSTOM_COMMAND libsrc/vtc/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build libsrc/vtc/src/install: phony libsrc/vtc/src/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build libsrc/vtc/src/CMakeFiles/install/local.util: CUSTOM_COMMAND libsrc/vtc/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build libsrc/vtc/src/install/local: phony libsrc/vtc/src/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build libsrc/vtc/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND libsrc/vtc/src/all
+  COMMAND = cd /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src && /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build libsrc/vtc/src/install/strip: phony libsrc/vtc/src/CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
 # Object build statements for STATIC_LIBRARY target xadcps
 
 
@@ -3207,6 +3897,10 @@ build libsrc/xiltimer/src/core/default_timer/install/strip: phony libsrc/xiltime
 # =============================================================================
 # Target aliases.
 
+build axivdma: phony libsrc/axivdma/src/libaxivdma.a
+
+build clk_wiz: phony libsrc/clk_wiz/src/libclk_wiz.a
+
 build combined: phony libsrc/combined
 
 build coresightps_dcc: phony libsrc/coresightps_dcc/src/libcoresightps_dcc.a
@@ -3219,6 +3913,12 @@ build emacps: phony libsrc/emacps/src/libemacps.a
 
 build gpiops: phony libsrc/gpiops/src/libgpiops.a
 
+build iicps: phony libsrc/iicps/src/libiicps.a
+
+build libaxivdma.a: phony libsrc/axivdma/src/libaxivdma.a
+
+build libclk_wiz.a: phony libsrc/clk_wiz/src/libclk_wiz.a
+
 build libcoresightps_dcc.a: phony libsrc/coresightps_dcc/src/libcoresightps_dcc.a
 
 build libdevcfg.a: phony libsrc/devcfg/src/libdevcfg.a
@@ -3228,6 +3928,8 @@ build libdmaps.a: phony libsrc/dmaps/src/libdmaps.a
 build libemacps.a: phony libsrc/emacps/src/libemacps.a
 
 build libgpiops.a: phony libsrc/gpiops/src/libgpiops.a
+
+build libiicps.a: phony libsrc/iicps/src/libiicps.a
 
 build libqspips.a: phony libsrc/qspips/src/libqspips.a
 
@@ -3242,6 +3944,10 @@ build libsdps.a: phony libsrc/sdps/src/libsdps.a
 build libuartps.a: phony libsrc/uartps/src/libuartps.a
 
 build libusbps.a: phony libsrc/usbps/src/libusbps.a
+
+build libvideo_common.a: phony libsrc/video_common/src/libvideo_common.a
+
+build libvtc.a: phony libsrc/vtc/src/libvtc.a
 
 build libxadcps.a: phony libsrc/xadcps/src/libxadcps.a
 
@@ -3262,6 +3968,10 @@ build sdps: phony libsrc/sdps/src/libsdps.a
 build uartps: phony libsrc/uartps/src/libuartps.a
 
 build usbps: phony libsrc/usbps/src/libusbps.a
+
+build video_common: phony libsrc/video_common/src/libvideo_common.a
+
+build vtc: phony libsrc/vtc/src/libvtc.a
 
 build xadcps: phony libsrc/xadcps/src/libxadcps.a
 
@@ -3284,7 +3994,21 @@ build all: phony print_compiler libsrc/standalone/src/all libsrc/all libsrc/xilt
 #############################################
 # Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc
 
-build libsrc/all: phony libsrc/combined libsrc/common/src/all libsrc/coresightps_dcc/src/all libsrc/devcfg/src/all libsrc/dmaps/src/all libsrc/emacps/src/all libsrc/gpiops/src/all libsrc/qspips/src/all libsrc/scugic/src/all libsrc/scutimer/src/all libsrc/scuwdt/src/all libsrc/sdps/src/all libsrc/uartps/src/all libsrc/usbps/src/all libsrc/xadcps/src/all
+build libsrc/all: phony libsrc/combined libsrc/axivdma/src/all libsrc/clk_wiz/src/all libsrc/common/src/all libsrc/coresightps_dcc/src/all libsrc/devcfg/src/all libsrc/dmaps/src/all libsrc/emacps/src/all libsrc/gpiops/src/all libsrc/iicps/src/all libsrc/qspips/src/all libsrc/scugic/src/all libsrc/scutimer/src/all libsrc/scuwdt/src/all libsrc/sdps/src/all libsrc/uartps/src/all libsrc/usbps/src/all libsrc/video_common/src/all libsrc/vtc/src/all libsrc/xadcps/src/all
+
+# =============================================================================
+
+#############################################
+# Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src
+
+build libsrc/axivdma/src/all: phony libsrc/axivdma/src/libaxivdma.a
+
+# =============================================================================
+
+#############################################
+# Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src
+
+build libsrc/clk_wiz/src/all: phony libsrc/clk_wiz/src/libclk_wiz.a
 
 # =============================================================================
 
@@ -3327,6 +4051,13 @@ build libsrc/emacps/src/all: phony libsrc/emacps/src/libemacps.a
 # Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src
 
 build libsrc/gpiops/src/all: phony libsrc/gpiops/src/libgpiops.a
+
+# =============================================================================
+
+#############################################
+# Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src
+
+build libsrc/iicps/src/all: phony libsrc/iicps/src/libiicps.a
 
 # =============================================================================
 
@@ -3436,6 +4167,20 @@ build libsrc/usbps/src/all: phony libsrc/usbps/src/libusbps.a
 # =============================================================================
 
 #############################################
+# Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src
+
+build libsrc/video_common/src/all: phony libsrc/video_common/src/libvideo_common.a
+
+# =============================================================================
+
+#############################################
+# Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src
+
+build libsrc/vtc/src/all: phony libsrc/vtc/src/libvtc.a
+
+# =============================================================================
+
+#############################################
 # Folder: /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src
 
 build libsrc/xadcps/src/all: phony libsrc/xadcps/src/libxadcps.a
@@ -3468,14 +4213,14 @@ build libsrc/xiltimer/src/core/default_timer/all: phony
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/intr/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/gcc/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cortexa9/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cortexa9/gcc/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/common/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/devcfg/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/dmaps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/qspips/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scutimer/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scuwdt/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/sdps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/usbps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/default_timer/cmake_install.cmake: RERUN_CMAKE | /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommon.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommonmeta.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/cortexa9_toolchain.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/DRVLISTConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/common/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/coresightps_dcc/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/devcfg/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/dmaps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/emacps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/gpiops/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/qspips/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/SCUGICConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scutimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scuwdt/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/sdps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/MemConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/bspconfig.h.in /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/StandaloneExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/intr/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/xilstandalone.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/uartps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/usbps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xadcps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/XiltimerExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/default_timer/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xiltimer.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xtimer_config.h.in /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeASMInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCXXInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCommonLanguageInclude.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeGenericSystem.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeInitializeConfigs.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeLanguageInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInitialize.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/CMakeCommonCompilerMacros.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-ASM.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-C.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-CXX.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeASMLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCXXLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCommonLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.0.1/CMakeASMCompiler.cmake CMakeFiles/4.0.1/CMakeCCompiler.cmake CMakeFiles/4.0.1/CMakeCXXCompiler.cmake CMakeFiles/4.0.1/CMakeSystem.cmake
+build build.ninja /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/intr/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/gcc/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cortexa9/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cortexa9/gcc/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axivdma/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/common/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/devcfg/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/dmaps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/qspips/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scutimer/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scuwdt/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/sdps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/usbps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/vtc/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/cmake_install.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/default_timer/cmake_install.cmake: RERUN_CMAKE | /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommon.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommonmeta.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/cortexa9_toolchain.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/DRVLISTConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/clk_wiz/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/common/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/coresightps_dcc/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/devcfg/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/dmaps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/emacps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/gpiops/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/qspips/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/SCUGICConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scutimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scuwdt/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/sdps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/MemConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/bspconfig.h.in /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/StandaloneExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/intr/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/xilstandalone.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/uartps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/usbps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xadcps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/XiltimerExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/default_timer/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xiltimer.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xtimer_config.h.in /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeASMInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCXXInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCommonLanguageInclude.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeGenericSystem.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeInitializeConfigs.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeLanguageInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInitialize.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/CMakeCommonCompilerMacros.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-ASM.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-C.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-CXX.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeASMLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCXXLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCommonLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.0.1/CMakeASMCompiler.cmake CMakeFiles/4.0.1/CMakeCCompiler.cmake CMakeFiles/4.0.1/CMakeCXXCompiler.cmake CMakeFiles/4.0.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommon.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommonmeta.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/cortexa9_toolchain.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/DRVLISTConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/common/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/coresightps_dcc/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/devcfg/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/dmaps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/emacps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/gpiops/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/qspips/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/SCUGICConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scutimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scuwdt/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/sdps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/MemConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/bspconfig.h.in /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/StandaloneExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/intr/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/xilstandalone.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/uartps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/usbps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xadcps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/XiltimerExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/default_timer/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xiltimer.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xtimer_config.h.in /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeASMInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCXXInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCommonLanguageInclude.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeGenericSystem.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeInitializeConfigs.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeLanguageInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInitialize.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/CMakeCommonCompilerMacros.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-ASM.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-C.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-CXX.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeASMLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCXXLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCommonLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.0.1/CMakeASMCompiler.cmake CMakeFiles/4.0.1/CMakeCCompiler.cmake CMakeFiles/4.0.1/CMakeCXXCompiler.cmake CMakeFiles/4.0.1/CMakeSystem.cmake: phony
+build /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommon.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Findcommonmeta.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/cortexa9_toolchain.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/DRVLISTConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/axivdma/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/clk_wiz/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/common/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/coresightps_dcc/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/devcfg/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/dmaps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/emacps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/gpiops/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/iicps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/qspips/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scugic/src/SCUGICConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scutimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/scuwdt/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/sdps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/MemConfig.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/common/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm/cortexa9/gcc/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/bspconfig.h.in /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/StandaloneExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/common/intr/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/standalone/src/xilstandalone.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/uartps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/usbps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/video_common/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/vtc/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xadcps/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/XiltimerExample.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/core/default_timer/CMakeLists.txt /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xiltimer.cmake /home/henry/Embedded/Vitis/car_project/linux_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/xiltimer/src/xtimer_config.h.in /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeASMInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCXXInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeCommonLanguageInclude.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeGenericSystem.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeInitializeConfigs.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeLanguageInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/CMakeSystemSpecificInitialize.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/CMakeCommonCompilerMacros.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-ASM.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-C.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU-CXX.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Compiler/GNU.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeASMLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCXXLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Internal/CMakeCommonLinkerInformation.cmake /home/henry/xilinx/2026.1/Vitis/tps/lnx64/cmake-4.0.1/share/cmake-4.0/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.0.1/CMakeASMCompiler.cmake CMakeFiles/4.0.1/CMakeCCompiler.cmake CMakeFiles/4.0.1/CMakeCXXCompiler.cmake CMakeFiles/4.0.1/CMakeSystem.cmake: phony
 
 
 #############################################

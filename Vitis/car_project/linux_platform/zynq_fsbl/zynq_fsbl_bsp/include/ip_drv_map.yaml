@@ -1,6 +1,15 @@
-customIP_0:
-- customIP
+AXI_GammaCorrection_1:
+- AXI_GammaCorrection
 - None
+MIPI_CSI_2_RX_0:
+- MIPI_CSI_2_RX
+- None
+MIPI_D_PHY_RX_0:
+- MIPI_D_PHY_RX
+- None
+axi_vdma_0:
+- axi_vdma
+- axivdma
 ps7_afi_0:
 - ps7_afi
 - None
@@ -40,6 +49,9 @@ ps7_gpio_0:
 ps7_gpv_0:
 - ps7_gpv
 - None
+ps7_i2c_0:
+- ps7_i2c
+- iicps
 ps7_intc_dist_0:
 - ps7_intc_dist
 - scugic
@@ -82,3 +94,9 @@ ps7_usb_0:
 ps7_xadc_0:
 - ps7_xadc
 - xadcps
+video_dynclk:
+- clk_wiz
+- clk_wiz
+vtg:
+- v_tc
+- vtc

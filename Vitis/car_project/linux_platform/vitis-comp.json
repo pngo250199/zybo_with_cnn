@@ -3,8 +3,8 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "/home/henry/Embedded/Vivado/Car_project/car_hardware_export.xsa",
-    "xsaPathInPlatform": "linux_platform/hw/car_hardware_export.xsa",
+    "xsa": "/home/henry/Downloads/Pcam/Zybo-Z7-10-Pcam-5C-hw.xpr/hw/system_wrapper.xsa",
+    "xsaPathInPlatform": "linux_platform/hw/system_wrapper.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",
     "isCustomFSBL": false,

@@ -12,7 +12,7 @@
 -- Detecting CXX compile features - done
 -- The ASM compiler identification is GNU
 -- Found assembler: /home/henry/xilinx/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc
--- Configuring done (1.7s)
+-- Configuring done (1.5s)
 -- Generating done (0.1s)
 -- Build files have been written to: /home/henry/Embedded/Vitis/car_project/linux_platform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp
 -- Cache values

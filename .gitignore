@@ -40,3 +40,24 @@
 .DS_Store
 *.swp
 *~
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Vivado generated files
+.Xil/
+*.cache/
+*.runs/
+*.gen/
+*.sim/
+*.ip_user_files/
+
+# Vitis generated files
+build/
+Debug/
+Release/
+
+# Logs
+*.log
+*.jou

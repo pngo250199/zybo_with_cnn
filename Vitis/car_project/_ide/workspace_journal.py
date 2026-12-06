@@ -1,31 +1,25 @@
-# 2026-11-02T13:43:45.387842850
+# 2026-11-22T15:53:02.727667660
 import vitis
 
 client = vitis.create_client()
 client.set_workspace(path="car_project")
 
-platform = client.create_platform_component(name = "linux_platform",hw_design = "$COMPONENT_LOCATION/../../../Vivado/Car_project/car_hardware_export.xsa",os = "standalone",cpu = "ps7_cortexa9_0",domain_name = "standalone_ps7_cortexa9_0",compiler = "gcc")
+platform = client.get_component(name="hw_pcam")
+status = platform.update_hw(hw_design = "$COMPONENT_LOCATION/hw/system_wrapper.xsa")
 
-platform = client.get_component(name="linux_platform")
 status = platform.build()
 
-comp = client.create_app_component(name="car_baremetal",platform = "$COMPONENT_LOCATION/../linux_platform/export/linux_platform/linux_platform.xpfm",domain = "standalone_ps7_cortexa9_0")
+platform = client.get_component(name="linux_platform")
+status = platform.update_hw(hw_design = "$COMPONENT_LOCATION/../../../../Downloads/Pcam/Zybo-Z7-10-Pcam-5C-hw.xpr/hw/system_wrapper.xsa")
 
-comp = client.get_component(name="car_baremetal")
-status = comp.clean()
+status = platform.build()
 
-comp.build()
-
-status = comp.clean()
-
-comp.build()
+comp = client.get_component(name="cam_ref")
+status = comp.update_platform(platform="$COMPONENT_LOCATION/../linux_platform/export/linux_platform/linux_platform.xpfm")
 
 comp.build()
 
-status = comp.clean()
-
-comp.build()
-
+comp = client.get_component(name="pcam_hdmi")
 comp.build()
 
 vitis.dispose()
