@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 
 1. Project diagram v1
@@ -589,3 +590,6 @@ The final architecture is expected to demonstrate that different processors are 
 - **FPGA:** parallel hardware acceleration
 
 Rather than attempting to execute every task on one processor, the project explores how hardware and software can be partitioned across different processing resources to improve overall system performance.
+=======
+# zybo_with_cnn
+>>>>>>> 7951924bf48a11c4f2e6ae4053c47579c7ad8bba

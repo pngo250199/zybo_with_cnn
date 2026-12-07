@@ -29,6 +29,9 @@
 #include "cnn.h"
 #include "test_image.h"
 
+#include "xil_cache.h"
+#include "sleep.h"
+
 #define IRPT_CTL_DEVID 		XPAR_XSCUGIC_0_BASEADDR
 #define GPIO_DEVID			XPAR_GPIO0_BASEADDR
 #define GPIO_IRPT_ID		XPAR_PS7_GPIO_0_INTR
@@ -53,6 +56,7 @@
 
 #define SENSOR_MOTOR_GPIO_BASEADDR  XPAR_AXI_GPIO_0_BASEADDR
 #define MOTOR_PWM_BASEADDR          XPAR_AXI_TIMER_0_BASEADDR
+#define CNN_LED_GPIO_BASEADDR       XPAR_AXI_GPIO_1_BASEADDR
 
 #define SENSOR_CHANNEL  1
 #define MOTOR_CHANNEL   2
@@ -61,6 +65,7 @@
 
 #define PERF_CONTROL (PERF_BASE + 0x00)
 #define PERF_COUNT   (PERF_BASE + 0x04)
+
 
 using namespace digilent;
 
@@ -82,27 +87,39 @@ int main()
 	XUartLite stm32_uart;
 	XGpio sensor_motor_gpio;
 	XTmrCtr motor_pwm;
-	
-xil_printf("\r\nStarting CNN test...\r\n");
+    XGpio cnn_led_gpio;
+    
+static unsigned char camera_64x64[64 * 64 * 3];
 
-float prediction = cnn_predict(TEST_IMAGE);
-
-int prediction_scaled = (int)(prediction * 1000.0f);
-
-xil_printf(
-    "Prediction = %d.%03d\r\n",
-    prediction_scaled / 1000,
-    prediction_scaled % 1000
+int led_status = XGpio_Initialize(
+    &cnn_led_gpio,
+    CNN_LED_GPIO_BASEADDR
 );
 
-if (prediction >= 0.5f)
+if (led_status != XST_SUCCESS)
 {
-    xil_printf("CNN RESULT: OBSTACLE\r\n");
+    xil_printf("CNN LED GPIO initialization FAILED\r\n");
 }
 else
 {
-    xil_printf("CNN RESULT: CLEAR\r\n");
+    xil_printf("CNN LED GPIO initialization OK\r\n");
 }
+
+XGpio_SetDataDirection(
+    &cnn_led_gpio,
+    1,
+    0x0
+);
+
+XGpio_DiscreteWrite(
+    &cnn_led_gpio,
+    1,
+    0x0
+);
+    
+	
+
+
 // ========================================
 // Sensor + H-Bridge GPIO initialization
 // ========================================
@@ -254,7 +271,10 @@ else
 		xil_printf("\r\n  i. Test STM32 UART\r\n\r\n");
 		xil_printf("\r\n  j. Test Sensors / H-Bridge\r\n");
 		xil_printf("\r\n  k. Test Camera Processing Latency\r\n");
-		xil_printf("\r\n  l. Test Camera NEON Latency\r\n");
+		xil_printf("\r\n  l. Final test \r\n");
+        xil_printf("\r\n  m. Read live camera pixel\r\n");
+        xil_printf("\r\n  n. Test CNN + LED\r\n");
+        xil_printf("\r\n  o. Test NEON CNN\r\n");
 		read_char0 = getchar(); getchar();
 		xil_printf("Read: %d\r\n", read_char0);
 
@@ -546,33 +566,54 @@ else
 			}
 			break;
 
-		case 'i':
+	case 'i':
 {
-   			 u8 tx = 'A';
-    		 u8 rx = 0;
+    xil_printf(
+        "\r\nSTM32 UART RECEIVE TEST\r\n"
+    );
 
-    				xil_printf("\r\nSending '%c' to STM32...\r\n", tx);
+    xil_printf(
+        "Waiting for STM32 data...\r\n"
+    );
 
-    				XUartLite_Send(&stm32_uart, &tx, 1);
+    char buffer[32];
+    int index = 0;
 
-    				while (XUartLite_IsSending(&stm32_uart));
-
-    xil_printf("Waiting for STM32 reply...\r\n");
-
-    while (XUartLite_Recv(&stm32_uart, &rx, 1) == 0);
-
-    xil_printf("STM32 returned: %c\r\n", rx);
-
-    if (rx == tx)
+    while (1)
     {
-        xil_printf("STM32 UART TEST PASS\r\n");
+        u8 rx;
+
+        if (XUartLite_Recv(
+                &stm32_uart,
+                &rx,
+                1
+            ) > 0)
+        {
+            if (rx == '\n')
+            {
+                buffer[index] = '\0';
+                break;
+            }
+
+            if (rx != '\r' &&
+                index < 31)
+            {
+                buffer[index] =
+                    (char)rx;
+
+                index++;
+            }
+        }
     }
-    else
-    {
-        xil_printf("STM32 UART TEST FAIL\r\n");
-    }
-}
+
+    xil_printf(
+        "STM32 Data: %s\r\n",
+        buffer
+    );
+
     break;
+}
+    
 
 	case 'j':
 {
@@ -686,15 +727,405 @@ case 'k':
 }
 case 'l':
 {
-    const u32 WIDTH  = 1920;
-    const u32 HEIGHT = 1080;
-    const u32 PIXELS = WIDTH * HEIGHT;
+    // =====================================
+    // 1. Receive STM32 sensor data
+    // Format: distance,ir\n
+    // Example: 25,0
+    // =====================================
+
+    char sensor_buffer[32];
+    int buffer_index = 0;
+
+    xil_printf("\r\nWaiting for STM32 sensor data...\r\n");
+
+    while (1)
+    {
+        u8 rx;
+
+        if (XUartLite_Recv(
+                &stm32_uart,
+                &rx,
+                1
+            ) > 0)
+        {
+            if (rx == '\n')
+            {
+                sensor_buffer[buffer_index] = '\0';
+                break;
+            }
+
+            if (buffer_index < 31)
+            {
+                sensor_buffer[buffer_index] = (char)rx;
+                buffer_index++;
+            }
+        }
+    }
+
+
+    // =====================================
+    // 2. Parse distance and IR
+    // =====================================
+
+    int distance = 0;
+    int ir = 0;
+
+    int i = 0;
+
+    // Read distance
+    while ((sensor_buffer[i] >= '0') &&
+           (sensor_buffer[i] <= '9'))
+    {
+        distance =
+            distance * 10 +
+            (sensor_buffer[i] - '0');
+
+        i++;
+    }
+
+    // Skip comma
+    if (sensor_buffer[i] == ',')
+    {
+        i++;
+    }
+
+    // Read IR value
+    while ((sensor_buffer[i] >= '0') &&
+           (sensor_buffer[i] <= '9'))
+    {
+        ir =
+            ir * 10 +
+            (sensor_buffer[i] - '0');
+
+        i++;
+    }
+
+
+    xil_printf(
+        "STM32 Distance = %d cm\r\n",
+        distance
+    );
+
+    xil_printf(
+        "STM32 IR = %d\r\n",
+        ir
+    );
+
+
+    // =====================================
+    // 3. Prepare live camera image
+    // =====================================
+
+    const int WIDTH  = 1920;
+    const int HEIGHT = 1080;
+
+    const int CROP_SIZE = 640;
+
+    const int X_OFFSET =
+        (WIDTH - CROP_SIZE) / 2;
+
+    const int Y_OFFSET =
+        (HEIGHT - CROP_SIZE) / 2;
 
     volatile u8 *frame =
         (volatile u8 *)MEM_BASE_ADDR;
 
-    uint32x4_t neon_sum =
-        vdupq_n_u32(0);
+    Xil_DCacheInvalidateRange(
+        (INTPTR)frame,
+        WIDTH * HEIGHT * 3
+    );
+
+    for (int y = 0; y < 64; y++)
+    {
+        for (int x = 0; x < 64; x++)
+        {
+            int src_x =
+                X_OFFSET +
+                (x * CROP_SIZE) / 64;
+
+            int src_y =
+                Y_OFFSET +
+                (y * CROP_SIZE) / 64;
+
+            int src_index =
+                (src_y * WIDTH + src_x) * 3;
+
+            int dst_index =
+                (y * 64 + x) * 3;
+
+            unsigned char gray =
+                (frame[src_index + 0] +
+                 frame[src_index + 2]) / 2;
+
+            camera_64x64[dst_index + 0] = gray;
+            camera_64x64[dst_index + 1] = gray;
+            camera_64x64[dst_index + 2] = gray;
+        }
+    }
+
+
+    // =====================================
+    // 4. Start Zybo processing timer
+    // =====================================
+
+    Xil_Out32(PERF_CONTROL, 0x2);
+    Xil_Out32(PERF_CONTROL, 0x0);
+
+    Xil_Out32(PERF_CONTROL, 0x1);
+
+
+    // =====================================
+    // 5. Run CNN
+    // =====================================
+
+    float prediction =
+        cnn_predict(camera_64x64);
+
+
+    // =====================================
+    // 6. Combine all sensor information
+    // =====================================
+
+    bool cnn_obstacle =
+        (prediction >= 0.3f);
+
+    bool ir_obstacle =
+        (ir != 0);
+
+    bool ultrasonic_obstacle =
+        ((distance > 0) &&
+         (distance < 20));
+
+    bool obstacle =
+        cnn_obstacle ||
+        ir_obstacle ||
+        ultrasonic_obstacle;
+
+
+    // =====================================
+    // 7. Send final command to STM32
+    // =====================================
+
+    u8 command;
+
+    if (obstacle)
+    {
+        command = 'S';
+    }
+    else
+    {
+        command = 'M';
+    }
+
+    XUartLite_Send(
+        &stm32_uart,
+        &command,
+        1
+    );
+
+    while (XUartLite_IsSending(
+        &stm32_uart
+    ))
+    {
+    }
+
+
+    // =====================================
+    // 8. Stop timer
+    // =====================================
+
+    Xil_Out32(PERF_CONTROL, 0x0);
+
+    u32 cycles =
+        Xil_In32(PERF_COUNT);
+
+    u32 latency_us =
+        cycles / 50;
+
+    u32 latency_ms =
+        latency_us / 1000;
+
+
+    // =====================================
+    // 9. Print results
+    // =====================================
+
+    int prediction_scaled =
+        (int)(prediction * 1000.0f);
+
+    xil_printf(
+        "CNN Prediction = %d.%03d\r\n",
+        prediction_scaled / 1000,
+        prediction_scaled % 1000
+    );
+
+    xil_printf(
+        "CNN Obstacle = %d\r\n",
+        (int)cnn_obstacle
+    );
+
+    xil_printf(
+        "IR Obstacle = %d\r\n",
+        (int)ir_obstacle
+    );
+
+    xil_printf(
+        "Ultrasonic Obstacle = %d\r\n",
+        (int)ultrasonic_obstacle
+    );
+
+    xil_printf(
+        "Command sent to STM32 = %c\r\n",
+        command
+    );
+
+    xil_printf(
+        "Zybo processing cycles = %d\r\n",
+        (int)cycles
+    );
+
+    xil_printf(
+        "Zybo processing latency = %d us\r\n",
+        (int)latency_us
+    );
+
+    xil_printf(
+        "Zybo processing latency = %d ms\r\n",
+        (int)latency_ms
+    );
+
+
+    // =====================================
+    // 10. LED indication
+    // =====================================
+
+    if (obstacle)
+    {
+        XGpio_DiscreteWrite(
+            &cnn_led_gpio,
+            1,
+            0x1
+        );
+
+        xil_printf(
+            "FINAL RESULT: OBSTACLE -> STM32 STOP\r\n"
+        );
+    }
+    else
+    {
+        XGpio_DiscreteWrite(
+            &cnn_led_gpio,
+            1,
+            0x0
+        );
+
+        xil_printf(
+            "FINAL RESULT: CLEAR -> STM32 MOVE\r\n"
+        );
+    }
+
+    break;
+}
+case 'm':
+{
+    const u32 WIDTH  = 1920;
+    const u32 HEIGHT = 1080;
+
+    volatile u8 *frame =
+        (volatile u8 *)MEM_BASE_ADDR;
+
+    // Read pixel near center of image
+    const u32 x = WIDTH / 2;
+    const u32 y = HEIGHT / 2;
+
+    const u32 pixel_index =
+        (y * WIDTH + x) * 3;
+
+    xil_printf("\r\nReading center camera pixel...\r\n");
+
+    for (int i = 0; i < 10; i++)
+    {
+        Xil_DCacheInvalidateRange(
+            (INTPTR)&frame[pixel_index],
+            32
+        );
+
+        u8 r = frame[pixel_index + 0];
+        u8 g = frame[pixel_index + 1];
+        u8 b = frame[pixel_index + 2];
+
+        xil_printf(
+            "%d: R=%d G=%d B=%d\r\n",
+            i,
+            (int)r,
+            (int)g,
+            (int)b
+        );
+
+        usleep(200000);
+    }
+
+    break;
+}
+
+case 'n':
+{
+    const int WIDTH  = 1920;
+    const int HEIGHT = 1080;
+
+    // =====================================
+    // Camera crop settings
+    // =====================================
+    const int CROP_SIZE = 640;
+
+    const int X_OFFSET =
+        (WIDTH - CROP_SIZE) / 2;     // 640
+
+    const int Y_OFFSET =
+        (HEIGHT - CROP_SIZE) / 2;    // 220
+
+    volatile u8 *frame =
+        (volatile u8 *)MEM_BASE_ADDR;
+
+    // Refresh camera frame from DDR
+    Xil_DCacheInvalidateRange(
+        (INTPTR)frame,
+        WIDTH * HEIGHT * 3
+    );
+
+    // =====================================
+    // Camera 640x640 crop -> 64x64 CNN image
+    // =====================================
+    for (int y = 0; y < 64; y++)
+    {
+        for (int x = 0; x < 64; x++)
+        {
+            int src_x =
+                X_OFFSET + (x * CROP_SIZE) / 64;
+
+            int src_y =
+                Y_OFFSET + (y * CROP_SIZE) / 64;
+
+            int src_index =
+                (src_y * WIDTH + src_x) * 3;
+
+            int dst_index =
+                (y * 64 + x) * 3;
+
+            // Use two valid camera bytes
+            unsigned char gray =
+                (frame[src_index + 0] +
+                 frame[src_index + 2]) / 2;
+
+            camera_64x64[dst_index + 0] = gray;
+            camera_64x64[dst_index + 1] = gray;
+            camera_64x64[dst_index + 2] = gray;
+        }
+    }
+
+    // =====================================
+    // CNN latency timer
+    // =====================================
 
     // Reset timer
     Xil_Out32(PERF_CONTROL, 0x2);
@@ -703,75 +1134,349 @@ case 'l':
     // Start timer
     Xil_Out32(PERF_CONTROL, 0x1);
 
-    u32 i = 0;
-
-    // Process 16 RGB pixels at once
-    for (; i + 15 < PIXELS; i += 16)
-    {
-        // Loads:
-        // R0 G0 B0 R1 G1 B1 ...
-        // and automatically separates R/G/B
-        uint8x16x3_t rgb = vld3q_u8(
-            (const u8 *)&frame[i * 3]
-        );
-
-        // Same channel used by the normal C test:
-        // frame[i * 3]
-        uint16x8_t low =
-            vmovl_u8(vget_low_u8(rgb.val[0]));
-
-        uint16x8_t high =
-            vmovl_u8(vget_high_u8(rgb.val[0]));
-
-        neon_sum = vaddq_u32(
-            neon_sum,
-            vpaddlq_u16(low)
-        );
-
-        neon_sum = vaddq_u32(
-            neon_sum,
-            vpaddlq_u16(high)
-        );
-    }
-
-    // Combine NEON lanes
-    uint64x2_t sum64 =
-        vpaddlq_u32(neon_sum);
-
-    u64 checksum =
-        vgetq_lane_u64(sum64, 0) +
-        vgetq_lane_u64(sum64, 1);
-
-    // Handle leftover pixels
-    for (; i < PIXELS; i++)
-    {
-        checksum += frame[i * 3];
-    }
+    // Run CNN
+    float prediction =
+        cnn_predict(camera_64x64);
 
     // Stop timer
     Xil_Out32(PERF_CONTROL, 0x0);
 
-    u32 cycles =
+    // Read timer
+    u32 cnn_cycles =
         Xil_In32(PERF_COUNT);
 
     // 50 MHz timer
-    u32 latency_us = cycles / 50;
-    u32 latency_ms = latency_us / 1000;
+    u32 cnn_latency_us =
+        cnn_cycles / 50;
+
+    u32 cnn_latency_ms =
+        cnn_latency_us / 1000;
+
+    // =====================================
+    // CNN prediction
+    // =====================================
+
+    int prediction_scaled =
+        (int)(prediction * 1000.0f);
 
     xil_printf(
-        "\r\nNEON checksum=%d\r\n",
-        (int)checksum
+        "\r\nPrediction = %d.%03d\r\n",
+        prediction_scaled / 1000,
+        prediction_scaled % 1000
     );
 
     xil_printf(
-        "NEON latency=%d us (%d ms)\r\n",
-        (int)latency_us,
-        (int)latency_ms
+        "CNN cycles = %d\r\n",
+        (int)cnn_cycles
     );
+
+    xil_printf(
+        "CNN latency = %d us\r\n",
+        (int)cnn_latency_us
+    );
+
+    xil_printf(
+        "CNN latency = %d ms\r\n",
+        (int)cnn_latency_ms
+    );
+
+    // =====================================
+    // Read IR sensor
+    // =====================================
+
+    u32 sensors =
+        XGpio_DiscreteRead(
+            &sensor_motor_gpio,
+            SENSOR_CHANNEL
+        );
+
+    u32 ir =
+        sensors & 0x1;
+
+    // IR is active-low
+    bool ir_obstacle =
+        (ir == 0);
+
+    // CNN threshold
+    bool cnn_obstacle =
+        (prediction >= 0.3f);
+
+    // =====================================
+    // Final sensor fusion
+    //
+    // IR obstacle OR CNN obstacle = STOP
+    // =====================================
+
+    bool obstacle =
+        ir_obstacle || cnn_obstacle;
+
+    xil_printf(
+        "IR obstacle = %d\r\n",
+        (int)ir_obstacle
+    );
+
+    xil_printf(
+        "CNN obstacle = %d\r\n",
+        (int)cnn_obstacle
+    );
+
+    // =====================================
+    // Final decision
+    // =====================================
+
+    if (obstacle)
+    {
+        xil_printf("FINAL RESULT: OBSTACLE -> STOP\r\n");
+
+        // LED ON
+        XGpio_DiscreteWrite(
+            &cnn_led_gpio,
+            1,
+            0x1
+        );
+
+        // Stop PWM
+        XTmrCtr_PwmDisable(
+            &motor_pwm
+        );
+
+        // H-Bridge OFF
+        XGpio_DiscreteWrite(
+            &sensor_motor_gpio,
+            MOTOR_CHANNEL,
+            0x0
+        );
+    }
+    else
+    {
+        xil_printf("FINAL RESULT: CLEAR -> MOVE\r\n");
+
+        // LED OFF
+        XGpio_DiscreteWrite(
+            &cnn_led_gpio,
+            1,
+            0x0
+        );
+
+        // Motor forward
+        XGpio_DiscreteWrite(
+            &sensor_motor_gpio,
+            MOTOR_CHANNEL,
+            0x1
+        );
+
+        // Enable PWM
+        XTmrCtr_PwmEnable(
+            &motor_pwm
+        );
+    }
 
     break;
 }
+case 'o':
+{
+    const int WIDTH  = 1920;
+    const int HEIGHT = 1080;
 
+    // =====================================
+    // Camera crop settings
+    // =====================================
+    const int CROP_SIZE = 640;
+
+    const int X_OFFSET =
+        (WIDTH - CROP_SIZE) / 2;     // 640
+
+    const int Y_OFFSET =
+        (HEIGHT - CROP_SIZE) / 2;    // 220
+
+    volatile u8 *frame =
+        (volatile u8 *)MEM_BASE_ADDR;
+
+    // Refresh camera frame from DDR
+    Xil_DCacheInvalidateRange(
+        (INTPTR)frame,
+        WIDTH * HEIGHT * 3
+    );
+
+    // =====================================
+    // Camera 640x640 crop -> 64x64
+    // =====================================
+    for (int y = 0; y < 64; y++)
+    {
+        for (int x = 0; x < 64; x++)
+        {
+            int src_x =
+                X_OFFSET + (x * CROP_SIZE) / 64;
+
+            int src_y =
+                Y_OFFSET + (y * CROP_SIZE) / 64;
+
+            int src_index =
+                (src_y * WIDTH + src_x) * 3;
+
+            int dst_index =
+                (y * 64 + x) * 3;
+
+            unsigned char gray =
+                (frame[src_index + 0] +
+                 frame[src_index + 2]) / 2;
+
+            camera_64x64[dst_index + 0] = gray;
+            camera_64x64[dst_index + 1] = gray;
+            camera_64x64[dst_index + 2] = gray;
+        }
+    }
+
+    // =====================================
+    // NEON CNN latency timer
+    // =====================================
+
+    // Reset timer
+    Xil_Out32(PERF_CONTROL, 0x2);
+    Xil_Out32(PERF_CONTROL, 0x0);
+
+    // Start timer
+    Xil_Out32(PERF_CONTROL, 0x1);
+
+    // Run NEON CNN
+    float prediction =
+        cnn_predict_neon(camera_64x64);
+
+    // Stop timer
+    Xil_Out32(PERF_CONTROL, 0x0);
+
+    // Read timer
+    u32 cnn_cycles =
+        Xil_In32(PERF_COUNT);
+
+    // 50 MHz timer
+    u32 cnn_latency_us =
+        cnn_cycles / 50;
+
+    u32 cnn_latency_ms =
+        cnn_latency_us / 1000;
+
+    // =====================================
+    // Print NEON CNN results
+    // =====================================
+
+    int prediction_scaled =
+        (int)(prediction * 1000.0f);
+
+    xil_printf(
+        "\r\nNEON Prediction = %d.%03d\r\n",
+        prediction_scaled / 1000,
+        prediction_scaled % 1000
+    );
+
+    xil_printf(
+        "NEON CNN cycles = %d\r\n",
+        (int)cnn_cycles
+    );
+
+    xil_printf(
+        "NEON CNN latency = %d us\r\n",
+        (int)cnn_latency_us
+    );
+
+    xil_printf(
+        "NEON CNN latency = %d ms\r\n",
+        (int)cnn_latency_ms
+    );
+
+    // =====================================
+    // Read IR sensor
+    // =====================================
+
+    u32 sensors =
+        XGpio_DiscreteRead(
+            &sensor_motor_gpio,
+            SENSOR_CHANNEL
+        );
+
+    u32 ir =
+        sensors & 0x1;
+
+    // IR active-low
+    bool ir_obstacle =
+        (ir == 0);
+
+    // Same threshold as normal CNN
+    bool cnn_obstacle =
+        (prediction >= 0.3f);
+
+    // =====================================
+    // Sensor fusion
+    // =====================================
+
+    bool obstacle =
+        ir_obstacle || cnn_obstacle;
+
+    xil_printf(
+        "IR obstacle = %d\r\n",
+        (int)ir_obstacle
+    );
+
+    xil_printf(
+        "NEON CNN obstacle = %d\r\n",
+        (int)cnn_obstacle
+    );
+
+    // =====================================
+    // Final decision
+    // =====================================
+
+    if (obstacle)
+    {
+        xil_printf(
+            "FINAL RESULT: OBSTACLE -> STOP\r\n"
+        );
+
+        // LED ON
+        XGpio_DiscreteWrite(
+            &cnn_led_gpio,
+            1,
+            0x1
+        );
+
+        // Stop motor
+        XTmrCtr_PwmDisable(
+            &motor_pwm
+        );
+
+        XGpio_DiscreteWrite(
+            &sensor_motor_gpio,
+            MOTOR_CHANNEL,
+            0x0
+        );
+    }
+    else
+    {
+        xil_printf(
+            "FINAL RESULT: CLEAR -> MOVE\r\n"
+        );
+
+        // LED OFF
+        XGpio_DiscreteWrite(
+            &cnn_led_gpio,
+            1,
+            0x0
+        );
+
+        // Motor forward
+        XGpio_DiscreteWrite(
+            &sensor_motor_gpio,
+            MOTOR_CHANNEL,
+            0x1
+        );
+
+        XTmrCtr_PwmEnable(
+            &motor_pwm
+        );
+    }
+
+    break;
+}
 default:
 			xil_printf("  Selection is outside the available options! Please retry...\r\n");
 		}

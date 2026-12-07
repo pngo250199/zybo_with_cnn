@@ -153,7 +153,7 @@ set_property -dict {PACKAGE_PIN B19 IOSTANDARD TMDS_33} [get_ports {hdmi_tx_data
 #MIPI
 set_property PACKAGE_PIN G20 [get_ports {cam_gpio_tri_io[0]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {cam_gpio_tri_io[0]}]
-set_property PULLUP true [get_ports {cam_gpio_tri_io[0]}]
+set_property PULLTYPE PULLUP [get_ports {cam_gpio_tri_io[0]}]
 
 set_property -dict {PACKAGE_PIN F20 IOSTANDARD LVCMOS33} [get_ports cam_iic_scl_io]
 set_property -dict {PACKAGE_PIN F19 IOSTANDARD LVCMOS33} [get_ports cam_iic_sda_io]
@@ -221,7 +221,12 @@ set_property IOSTANDARD LVCMOS33 [get_ports {GPIO2_0_tri_o[1]}]
 set_property PACKAGE_PIN N16 [get_ports {GPIO2_0_tri_o[2]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {GPIO2_0_tri_o[2]}]
 
+set_property -dict { PACKAGE_PIN M14 IOSTANDARD LVCMOS33 } [get_ports { GPIO_1_tri_o[0] }]
+
 # H-bridge PWM / EN
 set_property PACKAGE_PIN L15 [get_ports pwm0_0]
 set_property IOSTANDARD LVCMOS33 [get_ports pwm0_0]
 
+
+set_property PACKAGE_PIN M14 [get_ports {GPIO_1_tri_io[0]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {GPIO_1_tri_io[0]}]

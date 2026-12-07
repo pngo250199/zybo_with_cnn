@@ -1,50 +1,108 @@
 #include <stdint.h>
+
 #include "stm32f1xx.h"
 #include "uart1.h"
 
-void uart1_init(void)
+
+#define UART1_BAUDRATE 115200U
+
+
+/*
+ * =====================================================
+ * USART1
+ *
+ * PA9  = TX
+ * PA10 = RX
+ *
+ * Used for STM32 <-> Zybo communication
+ * =====================================================
+ */
+
+void zybo_uart_init(void)
 {
+    uint32_t pclk2;
+    uint32_t ppre2;
+
+
     /*
-     * GPIOA and USART1 are both on APB2
+     * Enable GPIOA clock
      */
     RCC->APB2ENR |= RCC_APB2ENR_IOPAEN;
+
+
+    /*
+     * Enable USART1 clock
+     */
     RCC->APB2ENR |= RCC_APB2ENR_USART1EN;
+
 
     /*
      * PA9 = USART1_TX
      *
-     * PA9 is in GPIOA->CRH.
-     * PA9 uses bits 7:4.
+     * Alternate function push-pull
+     * Output 50 MHz
      *
-     * CNF9  = 10 -> Alternate function push-pull
-     * MODE9 = 11 -> Output 50 MHz
-     *
-     * 1011 = 0xB
+     * CRH bits 7:4
      */
     GPIOA->CRH &= ~(0xFU << 4);
-    GPIOA->CRH |=  (0xBU << 4);
+
+    GPIOA->CRH |=
+        (0xBU << 4);
+
 
     /*
      * PA10 = USART1_RX
      *
-     * PA10 uses CRH bits 11:8.
+     * Floating input
      *
-     * CNF10  = 01 -> Floating input
-     * MODE10 = 00 -> Input
-     *
-     * 0100 = 0x4
+     * CRH bits 11:8
      */
     GPIOA->CRH &= ~(0xFU << 8);
-    GPIOA->CRH |=  (0x4U << 8);
+
+    GPIOA->CRH |=
+        (0x4U << 8);
+
 
     /*
-     * Assuming PCLK2 = 8 MHz
-     * Baud = 115200
+     * Get current system clock
      */
-    USART1->BRR = 0x45U;
+    SystemCoreClockUpdate();
+
+    pclk2 =
+        SystemCoreClock;
+
 
     /*
-     * Enable TX, RX and USART
+     * Read APB2 prescaler
+     *
+     * PPRE2 = RCC CFGR bits 13:11
+     */
+    ppre2 =
+        (RCC->CFGR >> 11) & 0x7U;
+
+
+    /*
+     * Calculate actual APB2 clock
+     */
+    if (ppre2 >= 4U)
+    {
+        pclk2 >>=
+            (ppre2 - 3U);
+    }
+
+
+    /*
+     * USART1 baud rate = 115200
+     */
+    USART1->BRR =
+        (pclk2 + (UART1_BAUDRATE / 2U))
+        / UART1_BAUDRATE;
+
+
+    /*
+     * Enable TX
+     * Enable RX
+     * Enable USART1
      */
     USART1->CR1 =
         USART_CR1_TE |
@@ -52,28 +110,102 @@ void uart1_init(void)
         USART_CR1_UE;
 }
 
-void uart1_transmit(char data)
+
+/*
+ * =====================================================
+ * Transmit one byte
+ *
+ * STM32 PA9 -> Zybo RX
+ * =====================================================
+ */
+
+void zybo_uart_transmit(uint8_t data)
 {
+    /*
+     * Wait until TX register is empty
+     */
     while (!(USART1->SR & USART_SR_TXE))
     {
     }
 
-    USART1->DR = (uint8_t)data;
+
+    /*
+     * Send byte
+     */
+    USART1->DR = data;
 }
 
-char uart1_receive(void)
+
+/*
+ * =====================================================
+ * Blocking receive
+ *
+ * STM32 PA10 <- Zybo TX
+ * =====================================================
+ */
+
+uint8_t zybo_uart_receive(void)
 {
+    /*
+     * Wait until byte received
+     */
     while (!(USART1->SR & USART_SR_RXNE))
     {
     }
 
-    return (char)(USART1->DR & 0xFFU);
+
+    return (uint8_t)(
+        USART1->DR & 0xFFU
+    );
 }
 
-void uart1_print(const char *str)
+
+/*
+ * =====================================================
+ * Non-blocking receive
+ *
+ * Returns:
+ *
+ * 1 = byte received
+ * 0 = no byte available
+ * =====================================================
+ */
+
+uint8_t zybo_uart_receive_nonblocking(
+    uint8_t *data
+)
 {
-    while (*str)
+    if (USART1->SR & USART_SR_RXNE)
     {
-        uart1_transmit(*str++);
+        *data =
+            (uint8_t)(
+                USART1->DR & 0xFFU
+            );
+
+        return 1U;
+    }
+
+
+    return 0U;
+}
+
+
+/*
+ * =====================================================
+ * Send a string to Zybo
+ * =====================================================
+ */
+
+void zybo_uart_print(
+    const char *str
+)
+{
+    while (*str != '\0')
+    {
+        zybo_uart_transmit(
+            (uint8_t)*str
+        );
+
+        str++;
     }
 }

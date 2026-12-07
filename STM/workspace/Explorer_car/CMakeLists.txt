@@ -50,6 +50,7 @@ set(PROJECT_SOURCES
     # Firmware drivers
     ${CMAKE_SOURCE_DIR}/Sources/Firmwares_sources/uart.c
     ${CMAKE_SOURCE_DIR}/Sources/Firmwares_sources/uart1.c
+    ${CMAKE_SOURCE_DIR}/Sources/Firmwares_sources/hbridge.c
 
     # Sensor drivers
     ${CMAKE_SOURCE_DIR}/Sources/Sensors_sources/ir_sensor.c

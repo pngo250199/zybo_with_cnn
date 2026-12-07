@@ -467,6 +467,33 @@
 			xlnx,name = "axi_gpio_0";
 			xlnx,all-inputs = <1>;
 		};
+		axi_gpio_1: gpio@41210000 {
+			xlnx,gpio-board-interface = "Custom";
+			compatible = "xlnx,axi-gpio-2.0" , "xlnx,xps-gpio-1.00.a";
+			xlnx,all-outputs = <0>;
+			#gpio-cells = <2>;
+			xlnx,gpio-width = <1>;
+			xlnx,dout-default = <0x0>;
+			xlnx,is-dual = <0>;
+			xlnx,ip-name = "axi_gpio";
+			xlnx,tri-default-2 = <0xffffffff>;
+			reg = <0x41210000 0x10000>;
+			xlnx,all-inputs-2 = <0>;
+			clocks = <&misc_clk_0>;
+			xlnx,all-outputs-2 = <0>;
+			gpio-controller;
+			device_type = "gpio";
+			xlnx,interrupt-present = <0>;
+			xlnx,gpio2-board-interface = "Custom";
+			xlnx,edk-iptype = "PERIPHERAL";
+			xlnx,dout-default-2 = <0x0>;
+			status = "okay";
+			xlnx,gpio2-width = <32>;
+			clock-names = "s_axi_aclk";
+			xlnx,tri-default = <0xffffffff>;
+			xlnx,name = "axi_gpio_1";
+			xlnx,all-inputs = <0>;
+		};
 		axi_timer_0: timer@42800000 {
 			compatible = "xlnx,axi-timer-2.0" , "xlnx,xps-timer-1.00.a";
 			xlnx,gen1-assert = <1>;

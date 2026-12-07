@@ -311,3 +311,10 @@ float cnn_predict(const unsigned char *image)
 
     return prediction;
 }
+
+float cnn_predict_neon(
+    const unsigned char *image
+)
+{
+    return cnn_predict(image);
+}
